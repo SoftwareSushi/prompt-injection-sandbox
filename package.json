@@ -1,0 +1,49 @@
+{
+  "name": "@software-sushi/prompt-injection-sandbox",
+  "version": "1.0.0",
+  "description": "Deterministic Prompt Injection Sandbox, 16-attack indirect injection corpus, 4 defense architectures (L0–L3), and live LLM red-team evaluator by Software Sushi.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "prompt-injection-sandbox": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "sim": "npm run build && node dist/cli.js sim",
+    "matrix": "npm run build && node dist/cli.js matrix",
+    "inspect": "npm run build && node dist/cli.js inspect",
+    "eval": "npm run build && node dist/cli.js eval"
+  },
+  "keywords": [
+    "prompt-injection",
+    "llm-security",
+    "ai-agents",
+    "capability-isolation",
+    "mcp",
+    "red-team",
+    "sandbox",
+    "owasp-llm"
+  ],
+  "author": "Software Sushi <engineering@softwaresushi.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SoftwareSushi/prompt-injection-sandbox.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
